@@ -69,7 +69,92 @@ def health():
         "status": "healthy",
         "app": "VideoSplitter"
     }
+def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
+    probe = subprocess.run(
+        [
+            "ffprobe", "-v", "error",
+            "-select_streams", "v:0",
+            "-show_entries", "stream=width,height",
+            "-of", "csv=s=x:p=0",
+            str(clip_path)
+        ],
+        capture_output=True,
+        text=True,
+        check=True
+    )
 
+    width, height = map(int, probe.stdout.strip().split("x"))
+
+    font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+    command = [
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(clip_path)
+    ]
+
+    filters = []
+
+    if intro_enabled:
+        command += [
+            "-f", "lavfi",
+            "-i", f"color=c=black:s={width}x{height}:r=30:d=3"
+        ]
+
+        filters.append(
+            f"[1:v]drawbox=x=0:y=h*0.72:w=w:h=8:color=red:t=fill,"
+            f"drawtext=fontfile={font}:text='RANDOMCLIPS.50':"
+            f"fontcolor=white:fontsize=h/14:"
+            f"x=(w-text_w)/2:y=(h-text_h)/2,"
+            f"format=yuv420p[intro]"
+        )
+
+        filters.append(
+            "[0:v]fps=30,format=yuv420p[body]"
+        )
+
+        filters.append(
+            "[intro][body]concat=n=2:v=1:a=0[base]"
+        )
+
+    else:
+        filters.append("[0:v]fps=30,format=yuv420p[base]")
+
+    if watermark_enabled:
+        filters.append(
+            f"[base]drawtext=fontfile={font}:text='@randomclips.50':"
+            f"fontcolor=white:fontsize=h/28:"
+            f"borderw=2:bordercolor=red:"
+            f"x=w-text_w-30:y=h-text_h-30[out]"
+        )
+    else:
+        filters.append("[base]null[out]")
+
+    command += [
+        "-filter_complex", ";".join(filters),
+        "-map", "[out]",
+        "-map", "0:a?",
+    ]
+
+    if intro_enabled:
+        command += ["-af", "adelay=3000|3000"]
+
+    command += [
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-crf", "20",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        "-movflags", "+faststart",
+        str(output_path)
+    ]
+
+    subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=1800
+    )
 
 # --------------------------------------------------
 # CLEANUP
@@ -82,39 +167,8 @@ def cleanup_job(job_dir):
             logger.info("Cleaned job: %s", job_dir.name)
     except Exception:
         logger.exception("Cleanup failed")
+     
 
-def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
-    filters = []
-
-    if watermark_enabled:
-        filters.append(
-            "drawtext=text='@randomclips.50':"
-            "fontcolor=white:fontsize=h/28:"
-            "borderw=2:bordercolor=red:"
-            "x=w-tw-30:y=h-th-30"
-        )
-
-    video_filter = ",".join(filters) if filters else "null"
-
-    command = [
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(clip_path),
-        "-vf", video_filter,
-        "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-crf", "20",
-        "-c:a", "aac",
-        "-b:a", "192k",
-        str(output_path)
-    ]
-
-    subprocess.run(
-        command,
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=900
-    )
 # --------------------------------------------------
 # VIDEO SPLITTING
 # --------------------------------------------------
