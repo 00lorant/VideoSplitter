@@ -91,7 +91,9 @@ def cleanup_job(job_dir):
 @app.post("/split")
 async def split_video(
     video: UploadFile = File(...),
-    clip_duration: int = Form(60)
+    clip_duration: int = Form(60),
+    watermark_enabled: bool = Form(True),
+    intro_enabled: bool = Form(True)
 ):
 
     allowed_extensions = {
