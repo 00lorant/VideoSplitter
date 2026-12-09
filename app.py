@@ -83,7 +83,38 @@ def cleanup_job(job_dir):
     except Exception:
         logger.exception("Cleanup failed")
 
+def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
+    filters = []
 
+    if watermark_enabled:
+        filters.append(
+            "drawtext=text='@randomclips.50':"
+            "fontcolor=white:fontsize=h/28:"
+            "borderw=2:bordercolor=red:"
+            "x=w-tw-30:y=h-th-30"
+        )
+
+    video_filter = ",".join(filters) if filters else "null"
+
+    command = [
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(clip_path),
+        "-vf", video_filter,
+        "-c:v", "libx264",
+        "-preset", "veryfast",
+        "-crf", "20",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        str(output_path)
+    ]
+
+    subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=900
+    )
 # --------------------------------------------------
 # VIDEO SPLITTING
 # --------------------------------------------------
