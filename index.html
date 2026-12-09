@@ -617,7 +617,8 @@ async function processVideo(job) {
 
     formData.append("video", job.file);
     formData.append("clip_duration", getDuration());
-
+    formData.append("watermark_enabled", document.getElementById("watermarkEnabled").checked ? "true" : "false");
+formData.append("intro_enabled", document.getElementById("introEnabled").checked ? "true" : "false");
     statusText.textContent = "Processing: " + job.name;
 
     const response = await fetch("/split", {
