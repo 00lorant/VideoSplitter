@@ -324,7 +324,7 @@ async def split_video(
             timeout=1800
         )
 
-                raw_clips = sorted(output_dir.glob("*.mp4"))
+        raw_clips = sorted(output_dir.glob("*.mp4"))
 
         if not raw_clips:
             raise HTTPException(
