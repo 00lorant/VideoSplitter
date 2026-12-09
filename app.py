@@ -324,20 +324,37 @@ async def split_video(
             timeout=1800
         )
 
-        clips = sorted(output_dir.glob("*.mp4"))
+                raw_clips = sorted(output_dir.glob("*.mp4"))
 
-        if not clips:
+        if not raw_clips:
             raise HTTPException(
                 500,
                 "No clips were created."
             )
 
+        if watermark_enabled or intro_enabled:
+            branded_dir = job_dir / "branded"
+            branded_dir.mkdir()
+
+            for clip in raw_clips:
+                branded_path = branded_dir / clip.name
+
+                add_branding(
+                    clip,
+                    branded_path,
+                    watermark_enabled,
+                    intro_enabled
+                )
+
+            clips = sorted(branded_dir.glob("*.mp4"))
+        else:
+            clips = raw_clips
+
         logger.info(
-            "Created %s clips for job %s",
+            "Created %s branded clips for job %s",
             len(clips),
             job_id
         )
-
         # CREATE ZIP WITHOUT COMPRESSION
 
         with zipfile.ZipFile(
