@@ -4,6 +4,7 @@ FROM python:3.11-slim
 # Install FFmpeg and FFprobe
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
+    fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 # Create application directory
