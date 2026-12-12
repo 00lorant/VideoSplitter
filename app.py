@@ -399,13 +399,15 @@ async def split_video(
             "Processing timed out. Try a shorter video."
         )
 
-    except subprocess.CalledProcessError:
-        logger.exception("FFmpeg failed")
+        except subprocess.CalledProcessError as error:
+        logger.error("FFmpeg command failed with exit code: %s", error.returncode)
+        logger.error("FFmpeg stderr:\n%s", error.stderr or "(no stderr output)")
+        logger.error("FFmpeg stdout:\n%s", error.stdout or "(no stdout output)")
         cleanup_job(job_dir)
 
         raise HTTPException(
             500,
-            "Video processing failed."
+            "Video processing failed. Check Render logs for the FFmpeg error."
         )
 
     except Exception:
