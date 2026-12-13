@@ -224,7 +224,7 @@ async def split_video(
     intro_enabled: bool = Form(True)
 ):
 
-    allowed_extensions = {
+        allowed_extensions = {
         ".mp4",
         ".mov",
         ".mkv",
@@ -233,20 +233,26 @@ async def split_video(
         ".m4v"
     }
 
-    if not video.filename:
-        raise HTTPException(400, "Please select a video.")
+    has_upload = video is not None and bool(video.filename)
+    has_twitch = bool(twitch_url.strip())
 
-    extension = Path(video.filename).suffix.lower()
+    if has_upload == has_twitch:
+        raise HTTPException(
+            400,
+            "Please upload a video OR enter a Twitch VOD link."
+        )
 
-    if extension not in allowed_extensions:
-        raise HTTPException(400, "Unsupported video format.")
+    if has_upload:
+        extension = Path(video.filename).suffix.lower()
+
+        if extension not in allowed_extensions:
+            raise HTTPException(400, "Unsupported video format.")
 
     if clip_duration < 1 or clip_duration > MAX_CLIP_DURATION:
         raise HTTPException(
             400,
             "Clip duration must be between 1 and 3600 seconds."
         )
-
     job_id = uuid.uuid4().hex
     job_dir = BASE_DIR / job_id
 
