@@ -70,6 +70,47 @@ def health():
         "status": "healthy",
         "app": "VideoSplitter"
     }
+def download_twitch_vod(url, output_dir):
+    from urllib.parse import urlparse
+    import re
+
+    parsed = urlparse(url)
+
+    if parsed.scheme != "https" or parsed.hostname not in {
+        "twitch.tv",
+        "www.twitch.tv",
+        "m.twitch.tv"
+    }:
+        raise ValueError("Please enter a valid Twitch VOD link.")
+
+    if not re.fullmatch(r"/videos/\d+/?", parsed.path):
+        raise ValueError("Please use a Twitch VOD link, not a channel link.")
+
+    output_template = str(output_dir / "twitch_source.%(ext)s")
+
+    options = {
+        "format": "best[ext=mp4]/best",
+        "outtmpl": output_template,
+        "merge_output_format": "mp4",
+        "noplaylist": True,
+        "quiet": True,
+        "no_warnings": True
+    }
+
+    with yt_dlp.YoutubeDL(options) as downloader:
+        downloader.download([url])
+
+    downloaded_files = [
+        path for path in output_dir.glob("twitch_source.*")
+        if path.suffix.lower() in {
+            ".mp4", ".mkv", ".webm", ".mov"
+        }
+    ]
+
+    if not downloaded_files:
+        raise ValueError("Twitch VOD could not be downloaded.")
+
+    return downloaded_files[0]
 def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
     probe = subprocess.run(
         [
