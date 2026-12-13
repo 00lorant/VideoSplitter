@@ -101,7 +101,7 @@ def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
         ]
 
         filters.append(
-            f"[1:v]drawbox=x=0:y=h*0.72:w=w:h=8:color=red:t=fill,"
+            f"[1:v]drawbox=x=0:y=ih*0.72:w=iw:h=8:color=red:t=fill,"
             f"drawtext=fontfile={font}:text='RANDOMCLIPS.50':"
             f"fontcolor=white:fontsize=h/14:"
             f"x=(w-text_w)/2:y=(h-text_h)/2,"
