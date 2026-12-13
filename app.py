@@ -224,7 +224,7 @@ async def split_video(
     intro_enabled: bool = Form(True)
 ):
 
-        allowed_extensions = {
+    allowed_extensions = {
         ".mp4",
         ".mov",
         ".mkv",
@@ -256,8 +256,7 @@ async def split_video(
     job_id = uuid.uuid4().hex
     job_dir = BASE_DIR / job_id
 
-    input_path = job_dir / f"original{extension}"
-    output_dir = job_dir / "clips"
+       output_dir = job_dir / "clips"
     zip_path = job_dir / "VideoSplitter_Clips.zip"
 
     job_dir.mkdir(parents=True, exist_ok=True)
@@ -265,43 +264,61 @@ async def split_video(
 
     try:
 
-        # SAVE UPLOAD IN SMALL CHUNKS
+        if has_upload:
 
-        total_size = 0
+            input_path = job_dir / f"original{extension}"
 
-        with input_path.open("wb") as output_file:
+            total_size = 0
 
-            while True:
+            with input_path.open("wb") as output_file:
 
-                chunk = await video.read(1024 * 1024)
+                while True:
 
-                if not chunk:
-                    break
+                    chunk = await video.read(1024 * 1024)
 
-                total_size += len(chunk)
+                    if not chunk:
+                        break
 
-                if total_size > MAX_UPLOAD_SIZE:
-                    raise HTTPException(
-                        413,
-                        "Maximum upload size is 2 GB."
-                    )
+                    total_size += len(chunk)
 
-                output_file.write(chunk)
+                    if total_size > MAX_UPLOAD_SIZE:
+                        raise HTTPException(
+                            413,
+                            "Maximum upload size is 2 GB."
+                        )
 
-        await video.close()
+                    output_file.write(chunk)
 
-        if total_size == 0:
-            raise HTTPException(
-                400,
-                "Uploaded video is empty."
+            if total_size == 0:
+                raise HTTPException(
+                    400,
+                    "Uploaded video is empty."
+                )
+
+            logger.info(
+                "Upload complete: %s bytes | Job: %s",
+                total_size,
+                job_id
             )
 
-        logger.info(
-            "Upload complete: %s bytes | Job: %s",
-            total_size,
-            job_id
-        )
+        else:
 
+            try:
+                input_path = download_twitch_vod(
+                    twitch_url,
+                    job_dir
+                )
+
+            except Exception as error:
+                raise HTTPException(
+                    400,
+                    f"Twitch download failed: {str(error)[:300]}"
+                )
+
+            logger.info(
+                "Twitch VOD downloaded | Job: %s",
+                job_id
+            )
         # GET VIDEO DURATION
 
         probe = subprocess.run(
