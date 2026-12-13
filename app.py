@@ -6,6 +6,7 @@ import zipfile
 import logging
 import subprocess
 import math
+import yt_dlp
 
 from pathlib import Path
 
