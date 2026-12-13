@@ -485,7 +485,7 @@ async def split_video(
             "Something went wrong while processing your video."
         )
 
-        finally:
+    finally:
         if video is not None:
             await video.close()
 
