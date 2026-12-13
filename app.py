@@ -256,7 +256,7 @@ async def split_video(
     job_id = uuid.uuid4().hex
     job_dir = BASE_DIR / job_id
 
-       output_dir = job_dir / "clips"
+    output_dir = job_dir / "clips"
     zip_path = job_dir / "VideoSplitter_Clips.zip"
 
     job_dir.mkdir(parents=True, exist_ok=True)
