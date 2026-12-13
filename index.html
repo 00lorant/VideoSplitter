@@ -4,20 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VideoSplitter</title>
+<title>RandomClips Studio</title>
 
-
-/* RANDOMCLIPS.50 PREMIUM REDESIGN */
-
+<style>
 :root {
     color-scheme: dark;
     --bg:#08090d;
-    --panel:#111319;
-    --panel-2:#171a22;
-    --line:#292d38;
-    --muted:#969daa;
+    --panel:#12151d;
+    --panel2:#191d27;
+    --line:#292f3b;
+    --muted:#9ba3b2;
     --red:#ff3048;
-    --red-dark:#b91631;
+    --red2:#d91f3b;
 }
 
 * {
@@ -27,114 +25,124 @@
 }
 
 body {
-    font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
     background:
-        radial-gradient(ellipse at 50% -18%,rgba(255,48,72,.19),transparent 42%),
-        radial-gradient(ellipse at 100% 55%,rgba(255,48,72,.055),transparent 35%),
+        radial-gradient(ellipse at 50% 0%,rgba(255,48,72,.17),transparent 42%),
         var(--bg);
-    color:#f7f7f9;
-    padding:28px 18px 42px;
-    letter-spacing:.01em;
+    color:#f7f8fa;
     min-height:100vh;
+    padding:24px 14px 40px;
 }
 
 .container {
-    max-width:900px;
-    margin:0 auto;
+    max-width:850px;
+    margin:auto;
 }
 
 header {
-    text-align:left;
-    padding:38px 4px 30px;
-    position:relative;
+    padding:30px 5px 28px;
 }
 
 .logo {
-    display:inline-flex;
+    display:flex;
     align-items:center;
-    gap:10px;
-    font-size:clamp(30px,5vw,42px);
-    letter-spacing:-.055em;
-    color:#fff;
-    font-weight:800;
+    gap:12px;
+    font-size:clamp(29px,6vw,42px);
+    font-weight:850;
+    letter-spacing:-2px;
 }
 
-.logo::before {
-    content:"";
-    width:11px;
-    height:34px;
+.logo-mark {
+    width:12px;
+    height:35px;
     border-radius:8px;
-    background:linear-gradient(180deg,#ff6475,var(--red-dark));
-    box-shadow:0 0 24px rgba(255,48,72,.45);
+    background:linear-gradient(180deg,#ff7887,var(--red2));
+    box-shadow:0 0 22px rgba(255,48,72,.45);
 }
 
 header p {
     color:var(--muted);
-    margin:10px 0 0 22px;
     font-size:14px;
+    margin:10px 0 0 24px;
 }
 
-header::after {
-    content:"CREATOR STUDIO  /  RANDOMCLIPS.50";
-    display:block;
-    margin:22px 0 0 22px;
-    color:#ff6475;
+.eyebrow {
+    color:#ff687a;
     font-size:10px;
     font-weight:800;
-    letter-spacing:.2em;
+    letter-spacing:2px;
+    margin:20px 0 0 24px;
 }
 
 .panel {
-    background:linear-gradient(145deg,rgba(22,25,33,.97),rgba(14,16,22,.98));
+    background:linear-gradient(145deg,#171b25,#10131a);
     border:1px solid var(--line);
-    border-radius:20px;
-    padding:25px;
+    border-radius:18px;
+    padding:23px;
     margin-bottom:16px;
-    box-shadow:0 14px 40px rgba(0,0,0,.2);
+    box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+.panel-heading {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-bottom:18px;
+}
+
+.step {
+    display:grid;
+    place-items:center;
+    width:29px;
+    height:29px;
+    border-radius:9px;
+    background:rgba(255,48,72,.13);
+    color:#ff687a;
+    font-size:12px;
+    font-weight:800;
 }
 
 h2 {
     font-size:16px;
     font-weight:750;
-    letter-spacing:-.02em;
-    margin-bottom:18px;
+    letter-spacing:-.3px;
 }
 
 .upload {
     display:block;
-    border:1.5px dashed #63303a;
-    border-radius:16px;
-    padding:38px 18px;
     text-align:center;
-    background:linear-gradient(145deg,rgba(255,48,72,.075),rgba(255,255,255,.012));
+    border:1.5px dashed #71303d;
+    border-radius:15px;
+    padding:35px 15px;
+    background:rgba(255,48,72,.045);
     cursor:pointer;
-    transition:border-color .2s,background .2s,transform .2s;
+    transition:.2s;
 }
 
 .upload:active {
-    transform:scale(.995);
     border-color:var(--red);
+    background:rgba(255,48,72,.1);
 }
 
-.upload .symbol {
+.upload-icon {
     display:grid;
     place-items:center;
     width:58px;
     height:58px;
-    margin:0 auto 16px;
+    margin:0 auto 15px;
     border-radius:17px;
     background:rgba(255,48,72,.13);
-    color:#ff6578;
-    font-size:34px;
+    color:#ff687a;
+    font-size:32px;
 }
 
 .upload strong {
-    font-size:16px;
+    font-size:15px;
 }
 
 .upload p {
     color:var(--muted);
-    font-size:13px;
+    font-size:12px;
     margin-top:9px;
 }
 
@@ -142,123 +150,128 @@ h2 {
     display:none;
 }
 
+.info {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin-top:15px;
+}
+
 .options {
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px;
+    gap:9px;
 }
 
 .option {
-    background:var(--panel-2);
+    padding:14px 5px;
+    border-radius:11px;
+    border:1px solid #343a47;
+    background:var(--panel2);
     color:#d9dce3;
-    border:1px solid #303541;
-    padding:15px 8px;
-    border-radius:12px;
-    font-size:14px;
-    font-weight:650;
+    font-size:13px;
+    font-weight:700;
     cursor:pointer;
-    transition:.18s ease;
 }
 
 .option.active {
-    background:rgba(255,48,72,.14);
     border-color:var(--red);
-    color:#fff;
-    box-shadow:inset 0 0 0 1px rgba(255,48,72,.12),0 0 20px rgba(255,48,72,.08);
+    color:white;
+    background:rgba(255,48,72,.15);
+    box-shadow:inset 0 0 0 1px rgba(255,48,72,.12);
 }
 
 label {
     display:block;
-    color:#c2c6cf;
+    color:#c5cad4;
     font-size:13px;
     margin-bottom:10px;
-}
-
-input[type="number"] {
-    width:100%;
-    padding:14px;
-    border-radius:12px;
-    background:#0c0e13;
-    border:1px solid #303541;
-    color:white;
-    font-size:16px;
-    margin-top:10px;
-    outline:none;
-}
-
-input[type="number"]:focus {
-    border-color:var(--red);
-    box-shadow:0 0 0 3px rgba(255,48,72,.12);
-}
-
-input[type="checkbox"] {
-    accent-color:var(--red);
-    width:17px;
-    height:17px;
 }
 
 .custom {
     margin-top:20px;
 }
 
-.info {
-    color:var(--muted);
+input[type="number"] {
+    width:100%;
+    padding:14px;
+    border:1px solid #343a47;
+    border-radius:11px;
+    background:#0b0e14;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+input[type="number"]:focus {
+    border-color:var(--red);
+}
+
+input[type="checkbox"] {
+    width:18px;
+    height:18px;
+    accent-color:var(--red);
+    flex-shrink:0;
+}
+
+.check-row {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin:15px 0;
+    color:#e6e8ed;
     font-size:13px;
-    margin-top:16px;
-    line-height:1.65;
+}
+
+.check-row label {
+    margin:0;
+    color:#e6e8ed;
 }
 
 .main-button {
     width:100%;
     padding:17px;
-    border:none;
-    border-radius:13px;
-    background:linear-gradient(105deg,#e51f3b,#ff4057);
+    margin-top:19px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(105deg,#d91f3b,#ff4057);
     color:white;
-    font-size:16px;
-    font-weight:bold;
+    font-size:15px;
+    font-weight:800;
     cursor:pointer;
-    margin-top:20px;
-    box-shadow:0 8px 24px rgba(255,48,72,.2);
-    transition:filter .2s,transform .2s,box-shadow .2s;
-}
-
-.main-button:not(:disabled):active {
-    transform:translateY(1px);
-    filter:brightness(.92);
+    box-shadow:0 8px 25px rgba(255,48,72,.17);
 }
 
 .main-button:disabled {
     opacity:.5;
     cursor:not-allowed;
-    background:#73313c;
 }
 
 .status {
     display:none;
-    margin-top:20px;
-    padding:16px;
-    border-radius:13px;
-    background:#1a151a;
-    border:1px solid #4a2931;
+    margin-top:18px;
+    padding:15px;
+    border:1px solid #59303a;
+    border-radius:12px;
+    background:#21151a;
     color:#ffdce1;
+    font-size:13px;
     line-height:1.5;
     overflow-wrap:anywhere;
 }
 
 .progress {
-    width:100%;
     height:7px;
-    background:#30242a;
+    background:#38242b;
     border-radius:20px;
-    margin-top:14px;
     overflow:hidden;
+    margin-top:13px;
 }
 
 .progress div {
     width:35%;
     height:100%;
-    background:linear-gradient(90deg,#d91e3a,#ff6475);
+    background:linear-gradient(90deg,#d91f3b,#ff7887);
     animation:loading 1.5s infinite alternate;
 }
 
@@ -268,92 +281,75 @@ input[type="checkbox"] {
 }
 
 .video-item {
-    background:#0d1016;
-    border:1px solid #2b303b;
-    border-radius:14px;
-    padding:16px;
-    margin-top:12px;
+    padding:15px;
+    margin-top:11px;
+    border:1px solid #303642;
+    border-radius:13px;
+    background:#0d1017;
     overflow-wrap:anywhere;
 }
 
 .video-name {
-    font-weight:bold;
-    font-size:14px;
-    margin-bottom:8px;
     color:#f5f6f8;
+    font-size:14px;
+    font-weight:750;
+    margin-bottom:8px;
 }
 
 .video-status {
-    color:#a9afbb;
-    font-size:13px;
+    color:#aab2bf;
+    font-size:12px;
     margin-bottom:12px;
 }
 
 .video-actions {
     display:flex;
+    flex-wrap:wrap;
     gap:8px;
 }
 
 .small-button {
+    padding:10px 13px;
     border:0;
     border-radius:9px;
-    padding:10px 13px;
-    color:white;
     background:#d92340;
-    font-weight:bold;
+    color:white;
+    font-size:12px;
+    font-weight:750;
     cursor:pointer;
-    transition:filter .2s;
-}
-
-.small-button:active {
-    filter:brightness(.85);
 }
 
 .delete-button {
-    background:#292d37;
-    color:#d5d8df;
+    background:#292e38;
+    color:#d9dce3;
 }
 
 .empty {
     color:var(--muted);
-    font-size:14px;
-    line-height:1.5;
+    font-size:13px;
+    line-height:1.6;
 }
 
 footer {
+    padding:22px 5px;
+    color:#747d8c;
     text-align:center;
-    color:#777f8d;
-    font-size:12px;
-    padding:20px;
-    letter-spacing:.04em;
-}
-
-@media(min-width:760px) {
-    body {
-        padding-top:38px;
-    }
-
-    header {
-        padding-left:8px;
-    }
-
-    .panel {
-        padding:28px;
-    }
+    font-size:11px;
+    letter-spacing:1px;
 }
 
 @media(max-width:520px) {
     body {
-        padding:14px 12px 28px;
+        padding:12px 10px 28px;
     }
 
     header {
-        padding:28px 4px 24px;
+        padding:25px 5px;
     }
 
     .panel {
-        padding:19px 16px;
-        border-radius:17px;
+        padding:18px 15px;
+        border-radius:15px;
     }
 
     .options {
@@ -361,214 +357,8 @@ footer {
     }
 
     .upload {
-        padding:30px 12px;
+        padding:30px 10px;
     }
-
-    .video-actions {
-        flex-wrap:wrap;
-    }
-
-    .small-button {
-        min-height:40px;
-    }
-}
-
-* { box-sizing:border-box; margin:0; padding:0; }
-
-body {
-    font-family:Arial,sans-serif;
-    background:#090811;
-    color:white;
-    min-height:100vh;
-    padding:25px 16px;
-}
-
-.container { max-width:650px; margin:auto; }
-
-header { text-align:center; padding:30px 0; }
-
-.logo {
-    font-size:30px;
-    font-weight:800;
-    color:#a78bfa;
-}
-
-header p { color:#9994ae; margin-top:10px; }
-
-.panel {
-    background:#141220;
-    border:1px solid #302744;
-    border-radius:18px;
-    padding:24px;
-    margin-bottom:20px;
-}
-
-h2 { font-size:18px; margin-bottom:17px; }
-
-.upload {
-    display:block;
-    border:2px dashed #6844a5;
-    border-radius:14px;
-    padding:30px 15px;
-    text-align:center;
-    background:#1b162b;
-    cursor:pointer;
-}
-
-.upload .symbol { font-size:38px; margin-bottom:12px; }
-.upload p { color:#aaa4bc; font-size:14px; margin-top:8px; }
-
-#video { display:none; }
-
-.options {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
-}
-
-.option {
-    background:#211b32;
-    color:#ddd5ed;
-    border:1px solid #403450;
-    padding:15px 5px;
-    border-radius:10px;
-    font-size:14px;
-    cursor:pointer;
-}
-
-.option.active {
-    background:#7139c6;
-    border-color:#b18aff;
-    color:white;
-}
-
-label {
-    display:block;
-    color:#aaa4bc;
-    font-size:13px;
-    margin-bottom:10px;
-}
-
-input[type="number"] {
-    width:100%;
-    padding:14px;
-    border-radius:10px;
-    background:#211b32;
-    border:1px solid #403450;
-    color:white;
-    font-size:16px;
-    margin-top:10px;
-}
-
-.custom { margin-top:20px; }
-
-.info {
-    color:#aaa4bc;
-    font-size:13px;
-    margin-top:16px;
-    line-height:1.6;
-}
-
-.main-button {
-    width:100%;
-    padding:17px;
-    border:none;
-    border-radius:12px;
-    background:linear-gradient(100deg,#7838d2,#a15cf4);
-    color:white;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:20px;
-}
-
-.main-button:disabled { opacity:.5; cursor:not-allowed; }
-
-.status {
-    display:none;
-    margin-top:20px;
-    padding:16px;
-    border-radius:12px;
-    background:#211b32;
-    color:#d8c5ff;
-    line-height:1.5;
-    overflow-wrap:anywhere;
-}
-
-.progress {
-    width:100%;
-    height:7px;
-    background:#393047;
-    border-radius:20px;
-    margin-top:14px;
-    overflow:hidden;
-}
-
-.progress div {
-    width:35%;
-    height:100%;
-    background:#a16aff;
-    animation:loading 1.5s infinite alternate;
-}
-
-@keyframes loading {
-    from { width:15%; }
-    to { width:95%; }
-}
-
-.video-item {
-    background:#211b32;
-    border:1px solid #403450;
-    border-radius:12px;
-    padding:14px;
-    margin-top:12px;
-    overflow-wrap:anywhere;
-}
-
-.video-name {
-    font-weight:bold;
-    font-size:14px;
-    margin-bottom:8px;
-}
-
-.video-status {
-    color:#bda1ed;
-    font-size:13px;
-    margin-bottom:12px;
-}
-
-.video-actions {
-    display:flex;
-    gap:8px;
-}
-
-.small-button {
-    border:0;
-    border-radius:8px;
-    padding:10px 13px;
-    color:white;
-    background:#7139c6;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.delete-button { background:#493047; }
-
-.empty {
-    color:#9994ae;
-    font-size:14px;
-    line-height:1.5;
-}
-
-footer {
-    text-align:center;
-    color:#716b82;
-    font-size:12px;
-    padding:20px;
-}
-
-@media(max-width:400px) {
-    .options { grid-template-columns:repeat(2,1fr); }
 }
 </style>
 </head>
@@ -577,33 +367,22 @@ footer {
 <div class="container">
 
 <header>
-    <div class="logo">VideoSplitter</div>
-    <p>Split your videos into clips. Your way.</p>
+    <div class="logo">
+        <span class="logo-mark"></span>
+        RandomClips Studio
+    </div>
+    <p>Your videos. Your moments. Your clips.</p>
+    <div class="eyebrow">CREATOR STUDIO / RANDOMCLIPS.50</div>
 </header>
 
-
-    <div class="panel">
-    <h2>3. RandomClips.50 Branding</h2>
-
-    <label style="display:flex;align-items:center;gap:10px;margin:15px 0;color:white;">
-        <input type="checkbox" id="watermarkEnabled" checked>
-        Add @randomclips.50 watermark
-    </label>
-
-    <label style="display:flex;align-items:center;gap:10px;margin:15px 0;color:white;">
-        <input type="checkbox" id="introEnabled" checked>
-        Add 3-second red-and-black intro to every clip
-    </label>
-
-    <p class="info">
-        Your branding will be added to every exported clip.
-    </p>
-</div>
-    <div class="panel">
-    <h2>1. Add your videos</h2>
+<div class="panel">
+    <div class="panel-heading">
+        <span class="step">01</span>
+        <h2>Add your videos</h2>
+    </div>
 
     <label class="upload" for="video">
-        <div class="symbol">＋</div>
+        <div class="upload-icon">＋</div>
         <strong>Choose up to 5 videos</strong>
         <p>Select videos from your Camera Roll or Files</p>
         <p>MP4, MOV, MKV, AVI, WEBM</p>
@@ -622,7 +401,10 @@ footer {
 </div>
 
 <div class="panel">
-    <h2>2. Choose your clip length</h2>
+    <div class="panel-heading">
+        <span class="step">02</span>
+        <h2>Choose your clip length</h2>
+    </div>
 
     <div class="options">
         <button class="option" data-seconds="30">30 seconds</button>
@@ -634,7 +416,7 @@ footer {
     </div>
 
     <div class="custom">
-        <label for="customMinutes">Or enter a custom clip length in minutes</label>
+        <label for="customMinutes">Custom clip length (minutes)</label>
         <input
             type="number"
             id="customMinutes"
@@ -651,11 +433,34 @@ footer {
 </div>
 
 <div class="panel">
-    <h2>3. Video queue</h2>
+    <div class="panel-heading">
+        <span class="step">03</span>
+        <h2>Branding settings</h2>
+    </div>
+
+    <div class="check-row">
+        <input type="checkbox" id="watermarkEnabled" checked>
+        <label for="watermarkEnabled">Add @randomclips.50 watermark</label>
+    </div>
+
+    <div class="check-row">
+        <input type="checkbox" id="introEnabled" checked>
+        <label for="introEnabled">Add 3-second red-and-black intro to every clip</label>
+    </div>
 
     <p class="info">
-        Videos process one after another. You can add up to 5 videos,
-        including videos already saved below.
+        Turn either feature on or off before processing your videos.
+    </p>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <span class="step">04</span>
+        <h2>Video queue</h2>
+    </div>
+
+    <p class="info">
+        Videos process one after another. Completed ZIP files are saved below.
     </p>
 
     <div id="queueList">
@@ -673,10 +478,13 @@ footer {
 </div>
 
 <div class="panel">
-    <h2>4. My Videos</h2>
+    <div class="panel-heading">
+        <span class="step">05</span>
+        <h2>My completed videos</h2>
+    </div>
 
     <p class="info">
-        Completed ZIP files stay here until you download or delete them.
+        Your completed ZIP files stay here until you download or delete them.
     </p>
 
     <div id="savedList">
@@ -684,7 +492,7 @@ footer {
     </div>
 </div>
 
-<footer>VideoSplitter · Simple video splitting</footer>
+<footer>RANDOMCLIPS.50 · CREATOR STUDIO</footer>
 
 </div>
 
@@ -709,9 +517,7 @@ const allowedExtensions = [
     ".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v"
 ];
 
-// --------------------------------------------------
 // BROWSER STORAGE
-// --------------------------------------------------
 
 function openDatabase() {
     return new Promise((resolve, reject) => {
@@ -737,9 +543,7 @@ function openDatabase() {
 function saveToStorage(item) {
     return new Promise((resolve, reject) => {
         const transaction = database.transaction("videos", "readwrite");
-
         transaction.objectStore("videos").put(item);
-
         transaction.oncomplete = resolve;
         transaction.onerror = () => reject(transaction.error);
         transaction.onabort = () => reject(transaction.error);
@@ -759,17 +563,13 @@ function loadFromStorage() {
 function deleteFromStorage(id) {
     return new Promise((resolve, reject) => {
         const transaction = database.transaction("videos", "readwrite");
-
         transaction.objectStore("videos").delete(id);
-
         transaction.oncomplete = resolve;
         transaction.onerror = () => reject(transaction.error);
     });
 }
 
-// --------------------------------------------------
 // CLIP LENGTH
-// --------------------------------------------------
 
 document.querySelectorAll(".option").forEach(button => {
     button.addEventListener("click", () => {
@@ -817,13 +617,10 @@ function updateInfo() {
     }
 }
 
-// --------------------------------------------------
 // ADD VIDEOS
-// --------------------------------------------------
 
 videoInput.addEventListener("change", () => {
     const files = Array.from(videoInput.files || []);
-    const availableSlots = 5 - jobs.length - savedVideos.length;
 
     if (!files.length) return;
 
@@ -843,7 +640,7 @@ videoInput.addEventListener("change", () => {
         }
 
         jobs.push({
-            id: crypto.randomUUID(),
+            id:crypto.randomUUID(),
             file:file,
             name:file.name,
             status:"Waiting"
@@ -859,9 +656,7 @@ videoInput.addEventListener("change", () => {
     renderQueue();
 });
 
-// --------------------------------------------------
 // DISPLAY QUEUE
-// --------------------------------------------------
 
 function renderQueue() {
     queueList.innerHTML = "";
@@ -903,9 +698,7 @@ function renderQueue() {
     });
 }
 
-// --------------------------------------------------
 // DISPLAY SAVED VIDEOS
-// --------------------------------------------------
 
 function renderSaved() {
     savedList.innerHTML = "";
@@ -974,17 +767,22 @@ function updateSlots() {
     selectionInfo.textContent = `${used} of 5 video slots used.`;
 }
 
-// --------------------------------------------------
 // PROCESS ONE VIDEO
-// --------------------------------------------------
 
 async function processVideo(job) {
     const formData = new FormData();
 
     formData.append("video", job.file);
     formData.append("clip_duration", getDuration());
-    formData.append("watermark_enabled", document.getElementById("watermarkEnabled").checked ? "true" : "false");
-formData.append("intro_enabled", document.getElementById("introEnabled").checked ? "true" : "false");
+    formData.append(
+        "watermark_enabled",
+        document.getElementById("watermarkEnabled").checked ? "true" : "false"
+    );
+    formData.append(
+        "intro_enabled",
+        document.getElementById("introEnabled").checked ? "true" : "false"
+    );
+
     statusText.textContent = "Processing: " + job.name;
 
     const response = await fetch("/split", {
@@ -1017,16 +815,13 @@ formData.append("intro_enabled", document.getElementById("introEnabled").checked
         savedAt:Date.now()
     };
 
-    // SAVE ZIP BEFORE REMOVING IT FROM THE QUEUE
     await saveToStorage(savedItem);
 
     savedVideos.push(savedItem);
     renderSaved();
 }
 
-// --------------------------------------------------
 // AUTOMATIC QUEUE
-// --------------------------------------------------
 
 startButton.addEventListener("click", async () => {
     if (processing) return;
@@ -1085,9 +880,7 @@ startButton.addEventListener("click", async () => {
     }
 });
 
-// --------------------------------------------------
 // STARTUP
-// --------------------------------------------------
 
 async function startApp() {
     try {
