@@ -846,6 +846,11 @@ async function processVideo(job) {
         "watermark_enabled",
         document.getElementById("watermarkEnabled").checked ? "true" : "false"
     );
+
+    formData.append(
+    "best_moments",
+    job.bestMoments ? "true" : "false"
+);
     formData.append(
         "intro_enabled",
         document.getElementById("introEnabled").checked ? "true" : "false"
