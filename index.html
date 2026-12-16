@@ -627,12 +627,11 @@ function updateInfo() {
     }
 }
 
-// ADD VIDEOS
+
+ // ADD REGULAR VIDEOS
 
 videoInput.addEventListener("change", () => {
     const files = Array.from(videoInput.files || []);
-
-    if (!files.length) return;
 
     let added = 0;
 
@@ -650,11 +649,57 @@ videoInput.addEventListener("change", () => {
         }
 
         jobs.push({
-            id:crypto.randomUUID(),
-            file:file,
-            name:file.name,
-            status:"Waiting"
+            id: crypto.randomUUID(),
+            file: file,
+            twitchUrl: "",
+            name: file.name,
+            status: "Waiting",
+            bestMoments: false
         });
+
+        added++;
+    }
+
+    selectionInfo.textContent =
+        `${added} video(s) added. ${jobs.length + savedVideos.length} of 5 slots used.`;
+
+    videoInput.value = "";
+    renderQueue();
+});
+
+// ADD TWITCH VOD
+
+twitchInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+
+    event.preventDefault();
+
+    const url = twitchInput.value.trim();
+
+    if (!/^https:\/\/(www\.)?twitch\.tv\/videos\/\d+\/?$/.test(url)) {
+        alert("Please enter a valid Twitch VOD link.");
+        return;
+    }
+
+    if (jobs.length + savedVideos.length >= 5) {
+        alert("You can have up to 5 videos in your queue and saved box.");
+        return;
+    }
+
+    jobs.push({
+        id: crypto.randomUUID(),
+        file: null,
+        twitchUrl: url,
+        name: "Twitch VOD " + url.split("/").filter(Boolean).pop(),
+        status: "Waiting",
+        bestMoments: false
+    });
+
+    twitchInput.value = "";
+    updateSlots();
+    renderQueue();
+});
+
 
         added++;
     }
