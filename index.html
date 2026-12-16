@@ -819,7 +819,14 @@ function updateSlots() {
 async function processVideo(job) {
     const formData = new FormData();
 
-    formData.append("video", job.file);
+    if (job.twitchUrl) {
+        formData.append("twitch_url", job.twitchUrl);
+    } else if (job.file) {
+        formData.append("video", job.file);
+    } else {
+        throw new Error("No video or Twitch link was provided.");
+    }
+
     formData.append("clip_duration", getDuration());
     formData.append(
         "watermark_enabled",
