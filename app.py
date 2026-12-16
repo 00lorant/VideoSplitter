@@ -221,7 +221,8 @@ async def split_video(
     twitch_url: str = Form(""),
     clip_duration: int = Form(60),
     watermark_enabled: bool = Form(True),
-    intro_enabled: bool = Form(True)
+    intro_enabled: bool = Form(True),
+    best_moments: bool = Form(False)
 ):
 
     allowed_extensions = {
