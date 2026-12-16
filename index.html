@@ -713,7 +713,7 @@ function renderQueue() {
         return;
     }
 
-    jobs.forEach(job => {
+        jobs.forEach(job => {
         const item = document.createElement("div");
         item.className = "video-item";
 
@@ -725,8 +725,22 @@ function renderQueue() {
         state.className = "video-status";
         state.textContent = job.status;
 
-        item.append(name, state);
+        const bestMomentsLabel = document.createElement("label");
+        bestMomentsLabel.className = "best-moments-toggle";
+        bestMomentsLabel.textContent = "AI Best Moments";
 
+        const bestMomentsToggle = document.createElement("input");
+        bestMomentsToggle.type = "checkbox";
+        bestMomentsToggle.checked = job.bestMoments === true;
+        bestMomentsToggle.disabled = job.status === "Processing";
+
+        bestMomentsToggle.addEventListener("change", () => {
+            job.bestMoments = bestMomentsToggle.checked;
+        });
+
+        bestMomentsLabel.appendChild(bestMomentsToggle);
+
+        item.append(name, state, bestMomentsLabel);
         if (job.status !== "Processing") {
             const remove = document.createElement("button");
             remove.className = "small-button delete-button";
