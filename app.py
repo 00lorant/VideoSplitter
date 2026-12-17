@@ -199,6 +199,41 @@ def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
     )
 
 # --------------------------------------------------
+# BEST MOMENTS AUDIO ANALYSIS
+# --------------------------------------------------
+
+def get_audio_score(clip_path):
+    try:
+        result = subprocess.run(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-i", str(clip_path),
+                "-af", "volumedetect",
+                "-f", "null",
+                "-"
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120
+        )
+
+        for line in result.stderr.splitlines():
+            if "mean_volume:" in line:
+                score = float(
+                    line.split("mean_volume:")[1]
+                    .split("dB")[0]
+                    .strip()
+                )
+
+                if math.isfinite(score):
+                    return score
+
+    except Exception:
+        logger.exception("Audio analysis failed for %s", clip_path)
+
+    return -100.0
+# --------------------------------------------------
 # CLEANUP
 # --------------------------------------------------
 
