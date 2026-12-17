@@ -425,8 +425,7 @@ async def split_video(
             check=True,
             timeout=1800
         )
-
-        raw_clips = sorted(output_dir.glob("*.mp4"))
+               raw_clips = sorted(output_dir.glob("*.mp4"))
 
         if not raw_clips:
             raise HTTPException(
@@ -434,12 +433,26 @@ async def split_video(
                 "No clips were created."
             )
 
+        # RANK CLIPS BY AUDIO LOUDNESS
+        if best_moments:
+            logger.info("Best Moments mode enabled. Scoring clips...")
+
+            raw_clips = sorted(
+                raw_clips,
+                key=get_audio_score,
+                reverse=True
+            )
+
+            logger.info("Clips ranked by audio loudness.")
+
         if watermark_enabled or intro_enabled:
             branded_dir = job_dir / "branded"
             branded_dir.mkdir()
 
-            for clip in raw_clips:
-                branded_path = branded_dir / clip.name
+            clips = []
+
+            for index, clip in enumerate(raw_clips, start=1):
+                branded_path = branded_dir / f"clip_{index:03d}.mp4"
 
                 add_branding(
                     clip,
@@ -448,9 +461,16 @@ async def split_video(
                     intro_enabled
                 )
 
-            clips = sorted(branded_dir.glob("*.mp4"))
+                clips.append(branded_path)
+
         else:
             clips = raw_clips
+
+        logger.info(
+            "Created %s clips for job %s",
+            len(clips),
+            job_id
+        )
 
         logger.info(
             "Created %s branded clips for job %s",
