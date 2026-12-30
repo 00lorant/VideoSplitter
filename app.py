@@ -439,17 +439,37 @@ async def split_video(
                 "No clips were created."
             )
 
-        # RANK CLIPS BY AUDIO LOUDNESS
+        
+        # SELECT THE BEST AUDIO HIGHLIGHTS
         if best_moments:
             logger.info("Best Moments mode enabled. Scoring clips...")
 
-            raw_clips = sorted(
-                raw_clips,
-                key=get_audio_score,
+            scored_clips = [
+                (clip, get_audio_score(clip))
+                for clip in raw_clips
+            ]
+
+            scored_clips.sort(
+                key=lambda item: item[1],
                 reverse=True
             )
 
-            logger.info("Clips ranked by audio loudness.")
+            # Keep approximately the top 20% of clips.
+            keep_count = max(
+                1,
+                (len(scored_clips) + 4) // 5
+            )
+
+            raw_clips = [
+                clip
+                for clip, score in scored_clips[:keep_count]
+            ]
+
+            logger.info(
+                "Best Moments selected %s of %s clips.",
+                len(raw_clips),
+                len(scored_clips)
+            )
 
         if watermark_enabled or intro_enabled:
             branded_dir = job_dir / "branded"
