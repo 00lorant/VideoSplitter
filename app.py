@@ -198,6 +198,7 @@ def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
         timeout=1800
     )
 
+
 # --------------------------------------------------
 # BEST MOMENTS AUDIO ANALYSIS
 # --------------------------------------------------
@@ -209,13 +210,14 @@ def get_audio_score(clip_path):
                 "ffmpeg",
                 "-hide_banner",
                 "-i", str(clip_path),
+                "-t", "10",
                 "-af", "volumedetect",
                 "-f", "null",
                 "-"
             ],
             capture_output=True,
             text=True,
-            timeout=120
+            timeout=30
         )
 
         for line in result.stderr.splitlines():
@@ -230,9 +232,13 @@ def get_audio_score(clip_path):
                     return score
 
     except Exception:
-        logger.exception("Audio analysis failed for %s", clip_path)
+        logger.exception(
+            "Audio analysis failed for %s",
+            clip_path
+        )
 
     return -100.0
+
 # --------------------------------------------------
 # CLEANUP
 # --------------------------------------------------
