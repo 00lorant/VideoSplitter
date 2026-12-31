@@ -236,13 +236,7 @@ async def split_video(
     }
 
     has_upload = video is not None and bool(video.filename)
-    has_twitch = bool(twitch_url.strip())
-
-    if has_upload == has_twitch:
-        raise HTTPException(
-            400,
-            "Please upload a video OR enter a Twitch VOD link."
-        )
+    
 
     if has_upload:
         extension = Path(video.filename).suffix.lower()
