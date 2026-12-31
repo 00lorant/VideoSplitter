@@ -499,7 +499,6 @@ footer {
 
 <script>
 const videoInput = document.getElementById("video");
-const twitchInput = document.getElementById("twitchUrl");
 const customInput = document.getElementById("customMinutes");
 const clipInfo = document.getElementById("clipInfo");
 const selectionInfo = document.getElementById("selectionInfo");
@@ -659,47 +658,7 @@ videoInput.addEventListener("change", () => {
     renderQueue();
 });
 
-// ADD TWITCH VOD
 
-function addTwitchVod() {
-    const url = twitchInput.value.trim();
-
-    if (!/^https:\/\/(www\.)?twitch\.tv\/videos\/\d+\/?$/.test(url)) {
-        alert("Please enter a valid Twitch VOD link.");
-        return;
-    }
-
-    if (jobs.length + savedVideos.length >= 5) {
-        alert("You can have up to 5 videos in your queue and saved box.");
-        return;
-    }
-
-    jobs.push({
-        id: crypto.randomUUID(),
-        file: null,
-        twitchUrl: url,
-        name: "Twitch VOD " + url.split("/").filter(Boolean).pop(),
-        status: "Waiting",
-        bestMoments: false
-    });
-
-    twitchInput.value = "";
-    updateSlots();
-    renderQueue();
-}
-
-// ADD TWITCH BUTTON
-
-document.getElementById("addTwitchButton").addEventListener("click", addTwitchVod);
-
-// ALLOW ENTER KEY
-
-twitchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        addTwitchVod();
-    }
-});
 
 
 
