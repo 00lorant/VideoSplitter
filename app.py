@@ -69,7 +69,7 @@ def health():
         "status": "healthy",
         "app": "VideoSplitter"
     }
-def download_twitch_vod(url, output_dir):
+
     from urllib.parse import urlparse
     import re
 
