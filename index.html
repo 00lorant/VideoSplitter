@@ -669,11 +669,7 @@ videoInput.addEventListener("change", () => {
 
 // ADD TWITCH VOD
 
-twitchInput.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter") return;
-
-    event.preventDefault();
-
+function addTwitchVod() {
     const url = twitchInput.value.trim();
 
     if (!/^https:\/\/(www\.)?twitch\.tv\/videos\/\d+\/?$/.test(url)) {
@@ -698,8 +694,20 @@ twitchInput.addEventListener("keydown", (event) => {
     twitchInput.value = "";
     updateSlots();
     renderQueue();
-});
+}
 
+// ADD TWITCH BUTTON
+
+document.getElementById("addTwitchButton").addEventListener("click", addTwitchVod);
+
+// ALLOW ENTER KEY
+
+twitchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        addTwitchVod();
+    }
+});
 
 
 
