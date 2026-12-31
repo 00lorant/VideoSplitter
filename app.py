@@ -70,7 +70,7 @@ def health():
         "app": "VideoSplitter"
     }
 
-    from urllib.parse import urlparse
+    
     import re
 
     parsed = urlparse(url)
