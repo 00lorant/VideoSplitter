@@ -220,7 +220,6 @@ def cleanup_job(job_dir):
 @app.post("/split")
 async def split_video(
     video: UploadFile = File(None),
-    twitch_url: str = Form(""),
     clip_duration: int = Form(60),
     watermark_enabled: bool = Form(True),
     intro_enabled: bool = Form(True),
