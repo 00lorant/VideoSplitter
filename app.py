@@ -297,24 +297,7 @@ async def split_video(
                 job_id
             )
 
-        else:
-
-            try:
-                input_path = download_twitch_vod(
-                    twitch_url,
-                    job_dir
-                )
-
-            except Exception as error:
-                raise HTTPException(
-                    400,
-                    f"Twitch download failed: {str(error)[:300]}"
-                )
-
-            logger.info(
-                "Twitch VOD downloaded | Job: %s",
-                job_id
-            )
+        
         # GET VIDEO DURATION
 
         probe = subprocess.run(
