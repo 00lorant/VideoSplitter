@@ -172,6 +172,7 @@ def get_audio_score(clip_path):
                 "-hide_banner",
                 "-i", str(clip_path),
                 "-t", "10",
+                "-vn",
                 "-af", "volumedetect",
                 "-f", "null",
                 "-"
