@@ -414,7 +414,14 @@ async def split_video(
 
             clips = []
 
-            for index, clip in enumerate(raw_clips, start=1):
+                        for index, clip in enumerate(raw_clips, start=1):
+                logger.info(
+                    "Branding clip %s of %s: %s",
+                    index,
+                    len(raw_clips),
+                    clip.name
+                )
+
                 branded_path = branded_dir / f"clip_{index:03d}.mp4"
 
                 add_branding(
@@ -424,6 +431,13 @@ async def split_video(
                     intro_enabled
                 )
 
+                clips.append(branded_path)
+
+                logger.info(
+                    "Finished branding clip %s of %s",
+                    index,
+                    len(raw_clips)
+                )
                 clips.append(branded_path)
 
         else:
