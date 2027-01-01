@@ -408,13 +408,13 @@ async def split_video(
                 len(scored_clips)
             )
 
-        if watermark_enabled or intro_enabled:
+                if watermark_enabled or intro_enabled:
             branded_dir = job_dir / "branded"
             branded_dir.mkdir()
 
             clips = []
 
-                        for index, clip in enumerate(raw_clips, start=1):
+            for index, clip in enumerate(raw_clips, start=1):
                 logger.info(
                     "Branding clip %s of %s: %s",
                     index,
@@ -438,11 +438,9 @@ async def split_video(
                     index,
                     len(raw_clips)
                 )
-                clips.append(branded_path)
 
         else:
             clips = raw_clips
-
         logger.info(
             "Created %s clips for job %s",
             len(clips),
