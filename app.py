@@ -408,7 +408,7 @@ async def split_video(
                 len(scored_clips)
             )
 
-                if watermark_enabled or intro_enabled:
+        if watermark_enabled or intro_enabled:
             branded_dir = job_dir / "branded"
             branded_dir.mkdir()
 
