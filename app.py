@@ -143,7 +143,7 @@ def add_branding(clip_path, output_path, watermark_enabled, intro_enabled):
 
     command += [
         "-c:v", "libx264",
-        "-preset", "veryfast",
+        "-preset", "ultrafast",
         "-crf", "20",
         "-c:a", "aac",
         "-b:a", "192k",
